@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Faith Eyimegwu — Chemist | Portfolio & Resume</title>
+
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+<!-- Styles -->
+<style>
+:root{
+  --red:#c62828;
+  --dark:#111213;
+  --muted:#666;
+  --card:#fff5f5;
+  --accent:#ffebeb;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:"Roboto",system-ui,-apple-system,Segoe UI,Arial; background:#faf8f8;color:var(--dark);-webkit-font-smoothing:antialiased}
+a{color:var(--red);text-decoration:none}
+/* NAV */
+.nav{position:sticky;top:0;background:linear-gradient(90deg,var(--red),#9b1f1f);padding:10px 12px;z-index:40;box-shadow:0 3px 10px rgba(0,0,0,0.08)}
+.nav .wrap{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff}
+.brand h1{font-family:'Montserrat';font-size:20px;margin:0}
+.nav-links{display:flex;gap:14px}
+.nav-links a{color:rgba(255,255,255,0.95);font-weight:600;padding:6px 8px;border-radius:6px;transition:all .2s}
+.nav-links a.active, .nav-links a:hover{background:rgba(0,0,0,0.08);color:#fff;box-shadow:inset 0 -2px 0 rgba(0,0,0,0.06)}
+
+/* Container */
+.container{max-width:1100px;margin:28px auto;padding:0 18px}
+
+/* HERO */
+.hero{position:relative;border-radius:12px;overflow:hidden;display:grid;grid-template-columns:1fr;min-height:360px;box-shadow:0 10px 30px rgba(0,0,0,0.08)}
+.hero .slides{position:relative;height:100%}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .9s ease;display:flex;align-items:center;justify-content:center}
+.slide.visible{opacity:1}
+.hero .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.22),rgba(0,0,0,0.45));mix-blend-mode:multiply}
+.hero-content{position:relative;padding:36px;color:#fff;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:760px}
+.hero h2{font-family:'Montserrat';font-size:34px;margin:0;letter-spacing:0.2px}
+.hero p.lead{margin:0;color:rgba(255,255,255,0.95);font-size:16px}
+.hero .cta{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--red);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;border:none;cursor:pointer;box-shadow:0 6px 18px rgba(198,40,40,0.18);transition:transform .15s}
+.btn.secondary{background:transparent;border:2px solid rgba(255,255,255,0.15);color:#fff}
+.btn:active{transform:translateY(1px)}
+
+/* MAIN LAYOUT */
+.main{display:grid;grid-template-columns: 1fr;gap:22px;margin-top:22px}
+@media(min-width:880px){.main{grid-template-columns: 320px 1fr;align-items:start}}
+
+/* SIDE */
+.side{padding:18px;background:linear-gradient(180deg,var(--accent),#fff);border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.04)}
+.avatar{width:120px;height:120px;border-radius:12px;object-fit:cover;border:4px solid #fff;box-shadow:0 6px 18px rgba(198,40,40,0.12)}
+.name{font-family:'Montserrat';font-size:22px;margin-top:12px}
+.title{color:var(--muted);margin-bottom:12px}
+.contact-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.contact-list a{display:flex;gap:10px;align-items:center;color:var(--dark);background:#fff;padding:8px;border-radius:8px;box-shadow:0 6px 12px rgba(0,0,0,0.04)}
+.small{font-size:13px;color:var(--muted)}
+
+/* SKILLS small cards */
+.card{background:#fff;padding:12px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,0.04)}
+.skill-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.skill-pill{background:var(--card);padding:8px 10px;border-radius:999px;font-weight:500;color:var(--dark)}
+
+/* RIGHT (content) */
+.content{display:flex;flex-direction:column;gap:18px}
+.section{background:#fff;padding:18px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,0.04)}
+.section h3{margin:0;font-family:'Montserrat';color:var(--red);font-size:18px}
+.muted{color:var(--muted);font-size:15px}
+
+/* progress bars */
+.progress-row{margin-top:12px}
+.progress {background:#f6d7d7;border-radius:999px;height:14px;overflow:hidden}
+.progress .bar{height:100%;width:0;background:linear-gradient(90deg,var(--red),#a61b1b);transition:width 1.6s ease}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.gallery{grid-template-columns:repeat(3,1fr)}}
+.gallery img{width:100%;height:140px;object-fit:cover;border-radius:8px;cursor:pointer;box-shadow:0 8px 16px rgba(0,0,0,0.06);transition:transform .18s}
+.gallery img:hover{transform:translateY(-6px)}
+
+/* resume block */
+.resume-block{line-height:1.5}
+.resume-block p{margin:6px 0}
+
+/* contact form */
+.form-row{display:flex;flex-direction:column;gap:8px}
+input,textarea{padding:10px;border-radius:8px;border:1px solid #eee;font-size:15px}
+textarea{min-height:110px;resize:vertical}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+
+/* footer */
+footer{margin:28px 0;text-align:center;color:var(--muted)}
+
+/* modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:200}
+.modal .box{background:#fff;padding:18px;border-radius:10px;max-width:900px;width:94%}
+.modal .close{float:right;font-size:20px;color:var(--red);cursor:pointer}
+
+/* utilities */
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.muted-small{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="wrap">
+    <div class="brand"><i class="fas fa-vial" style="font-size:20px;color:#fff"></i><h1>Faith Eyimegwu</h1></div>
+    <div class="nav-links" id="navLinks">
+      <a class="nav-link" href="#summary">Summary</a>
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#skills">Skills</a>
+      <a class="nav-link" href="#education">Education</a>
+      <a class="nav-link" href="#gallery">Gallery</a>
+      <a class="nav-link" href="#resume">Resume</a>
+      <a class="nav-link" href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE -->
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Hero">
+    <div class="slides" id="slides">
+      <div class="slide visible" style="background-image:url('Faith1.jpg')"></div>
+      <div class="slide" style="background-image:url('Faith2.jpg')"></div>
+      <div class="slide" style="background-image:url('Faith3.jpg')"></div>
+      <div class="slide" style="background-image:url('Faith4.jpg')"></div>
+    </div>
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h2>Faith Eyimegwu</h2>
+      <p class="lead">Chemist — Pure & Industrial Chemistry<br><span class="muted-small">MSc, University of Illinois • BSc, UNN</span></p>
+      <div class="cta">
+        <button class="btn" id="downloadResumeBtn"><i class="fas fa-file-download"></i>&nbsp; Download Resume</button>
+        <button class="btn secondary" id="contactMeBtn"><i class="fas fa-envelope"></i>&nbsp; Contact Me</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN GRID -->
+  <div class="main">
+    <!-- LEFT SIDE -->
+    <aside class="side">
+      <img src="Faith1.jpg" alt="Faith Eyimegwu" class="avatar" />
+      <div class="name">Faith Eyimegwu</div>
+      <div class="title">Chemist | Pure & Industrial Chemistry</div>
+
+      <div class="card">
+        <div style="font-weight:600">Contact</div>
+        <div class="contact-list">
+          <a href="mailto:faitheyimegwu@gmail.com"><i class="fas fa-envelope"></i>&nbsp;<span>faitheyimegwu@gmail.com</span></a>
+          <a href="tel:07079839812"><i class="fas fa-phone"></i>&nbsp;<span>+07079839812</span></a>
+          <a href="" target="_blank"><i class="fab fa-linkedin"></i>&nbsp;<span></span></a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:600">Quick Skills</div>
+        <div class="skill-list">
+          <div class="skill-pill">Spectroscopy</div>
+          <div class="skill-pill">Chromatography</div>
+          <div class="skill-pill">Chemical Analysis</div>
+          <div class="skill-pill">Lab Safety</div>
+          <div class="skill-pill">ChemDraw</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:600">About</div>
+        <div class="muted-small" style="margin-top:8px">
+          Passionate chemist focused on sustainable industrial processes and rigorous analytical research. Strong lab skills and experience in both academic and applied chemistry.
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT CONTENT -->
+    <div class="content">
+      <!-- Summary -->
+      <div id="summary" class="section">
+        <h3>Professional Summary</h3>
+        <p class="muted">Chemist with expertise in Pure and Industrial Chemistry. MSc from University of Illinois and BSc from UNN. Experienced in lab research, analytical techniques and industrial applications. Looking to contribute to research & development or quality-control roles in chemistry-driven industries.</p>
+      </div>
+
+      <!-- About -->
+      <div id="about" class="section">
+        <h3>About Me</h3>
+        <p>I enjoy solving chemical problems that bridge pure research and practical industrial needs. I focus on designing reproducible procedures, accurate analysis (spectroscopy & chromatography), and ensuring lab safety & compliance. I’m interested in roles where I can apply both theoretical knowledge and hands-on lab skills to improve processes or help scale chemical operations.</p>
+      </div>
+
+      <!-- Skills -->
+      <div id="skills" class="section">
+        <h3>Skills & Proficiency</h3>
+        <div class="muted-small">Technical skills (with visual indicators)</div>
+
+        <div class="progress-row">
+          <div style="display:flex;justify-content:space-between"><div class="small">Spectroscopy (UV-Vis / NMR / IR)</div><div class="small">90%</div></div>
+          <div class="progress" aria-hidden><div class="bar" data-width="90%"></div></div>
+        </div>
+
+        <div class="progress-row">
+          <div style="display:flex;justify-content:space-between"><div class="small">Chromatography (HPLC / GC)</div><div class="small">85%</div></div>
+          <div class="progress"><div class="bar" data-width="85%"></div></div>
+        </div>
+
+        <div class="progress-row">
+          <div style="display:flex;justify-content:space-between"><div class="small">ChemDraw / Data Analysis</div><div class="small">80%</div></div>
+          <div class="progress"><div class="bar" data-width="80%"></div></div>
+        </div>
+
+        <div style="margin-top:12px" class="muted-small">Soft skills: Research analysis, scientific writing, teamwork, laboratory management.</div>
+      </div>
+
+      <!-- Education -->
+      <div id="education" class="section">
+        <h3>Education</h3>
+        <div style="margin-top:8px" class="row">
+          <div style="flex:1">
+            <strong>MSc — Chemistry</strong><br><span class="muted-small">University of Illinois — Focus: Industrial & Pure Chemistry • Thesis: Advanced Catalytic Processes</span>
+          </div>
+          <div style="min-width:120px" class="muted-small">Graduated: 2024</div>
+        </div>
+        <hr style="margin:12px 0;border:none;border-top:1px solid #f0d6d6" />
+        <div style="margin-top:8px" class="row">
+          <div style="flex:1">
+            <strong>BSc — Chemistry</strong><br><span class="muted-small">University of Nigeria, Nsukka (UNN) • Special Project: Synthesis & Analysis of Organic Compounds</span>
+          </div>
+          <div style="min-width:120px" class="muted-small">Graduated: 2021</div>
+        </div>
+      </div>
+
+      <!-- Gallery -->
+      <div id="gallery" class="section">
+        <h3>Photo Gallery</h3>
+        <div class="muted-small">A few professional photos</div>
+        <div style="height:12px"></div>
+        <div class="gallery">
+          <img src="Faith1.jpg" alt="Faith 1" data-id="Faith1.jpg">
+          <img src="Faith2.jpg" alt="Faith 2" data-id="Faith2.jpg">
+          <img src="Faith3.jpg" alt="Faith 3" data-id="Faith3.jpg">
+          <img src="Faith4.jpg" alt="Faith 4" data-id="Faith4.jpg">
+        </div>
+      </div>
+
+      <!-- Resume -->
+      <div id="resume" class="section">
+        <h3>Resume (Quick View)</h3>
+        <div class="resume-block" id="resumeContent">
+          <p><strong>Faith Eyimegwu</strong></p>
+          <p class="small muted-small">Chemist — Pure & Industrial Chemistry</p>
+          <p><strong>Email:</strong> <a href="mailto:faitheyimegwu@gmail.com">faitheyimegwu@gmail.com</a></p>
+          <p><strong>Phone:</strong> +234 07079839812</p>
+          <p><strong>Education:</strong> MSc — University of Illinois (2024); BSc — UNN (2021)</p>
+          <p><strong>Skills:</strong> Spectroscopy, Chromatography (HPLC/GC), Chemical Analysis, Lab Safety, ChemDraw, MATLAB, MS Excel</p>
+          <p><strong>Achievements:</strong> Completed BSc and MSc in Chemistry</p>
+        </div>
+
+        <div style="margin-top:12px">
+          <button class="btn" id="downloadResumeBtn2"><i class="fas fa-file-pdf"></i>&nbsp; Download Resume (PDF)</button>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div id="contact" class="section">
+        <h3>Contact</h3>
+        <div class="muted-small">Send a short message (this will open your email client)</div>
+        <div style="height:8px"></div>
+
+        <form id="contactForm">
+          <divdiv class="form-row"><input id="cname" placeholder="Your Name" required></div>
+          <div class="form-row"><input id="cemail" placeholder="Your Email" required></div>
+          <div class="form-row"><textarea id="cmessage" placeholder="Your message" required></textarea></div>
+          <div style="display:flex;gap:10px;align-items:center">
+            <button class="btn" type="submit">Send Message</button>
+            <div id="formStatus" class="muted-small" aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal for gallery -->
+  <div class="modal" id="modal">
+    <div class="box">
+      <div class="close" id="modalClose">&times;</div>
+      <img src="" alt="" id="modalImg" style="width:100%;height:auto;border-radius:8px;margin-bottom:10px">
+      <div id="modalCaption" class="muted-small"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="muted-small">© <span id="year"></span> Faith Eyimegwu — Built with ❤️</div>
+  </footer>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Slides
+  (function(){
+    const slides = document.querySelectorAll('.slide');
+    let idx = 0;
+    const show = i => { slides.forEach(s => s.classList.remove('visible')); slides[i].classList.add('visible'); }
+    show(0);
+    setInterval(()=>{ idx = (idx +1) % slides.length; show(idx); },4500);
+  })();
+
+  // Nav scroll spy
+  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  const sections = Array.from(document.querySelectorAll('section, .section'));
+  function updateActiveNav(){
+    const fromTop = window.scrollY + 80;
+    let current = navLinks[0];
+    navLinks.forEach(link=>{
+      const id = link.getAttribute('href')?.slice(1);
+      if(!id) return;
+      const s = document.getElementById(id);
+      if(!s) return;
+      if(s.offsetTop <= fromTop) current = link;
+    });
+    navLinks.forEach(l=>l.classList.remove('active'));
+    current.classList.add('active');
+  }
+  updateActiveNav();
+  window.addEventListener('scroll', updateActiveNav);
+
+  // Progress bars
+  const bars = document.querySelectorAll('.bar');
+  const barObserver = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const bar = entry.target;
+        const target = bar.dataset.width || '70%';
+        bar.style.width = target;
+        barObserver.unobserve(bar);
+      }
+    });
+  }, {threshold:0.35});
+  bars.forEach(b=>barObserver.observe(b));
+
+  // Gallery modal
+  const modal = document.getElementById('modal');
+  const modalImg = document.getElementById('modalImg');
+  const modalCap = document.getElementById('modalCaption');
+  document.querySelectorAll('.gallery img').forEach(img=>{
+    img.addEventListener('click', ()=>{
+      modalImg.src = img.src;
+      modalCap.textContent = img.alt || '';
+      modal.style.display = 'flex';
+    });
+  });
+  document.getElementById('modalClose').addEventListener('click', ()=>modal.style.display='none');
+  modal.addEventListener('click', e=>{ if(e.target===modal) modal.style.display='none' });
+
+  // Contact form (opens mail client)
+  document.getElementById('contactForm').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const name = document.getElementById('cname').value.trim();
+    const email = document.getElementById('cemail').value.trim();
+    const msg = document.getElementById('cmessage').value.trim();
+    if(!name || !email || !msg){ document.getElementById('formStatus').textContent = 'Please fill all fields.'; return; }
+    const subject = encodeURIComponent(Message from ${name});
+    const body = encodeURIComponent(From: ${name} <${email}>\n\n${msg});
+    window.location.href = mailto:faitheyimegwu@gmail.com?subject=${subject}&body=${body};
+    document.getElementById('formStatus').textContent = 'Opening email client...';
+    document.getElementById('cname').value=''; document.getElementById('cemail').value=''; document.getElementById('cmessage').value='';
+  });
+
+  // Contact Me button scroll
+  document.getElementById('contactMeBtn').addEventListener('click', ()=>document.getElementById('contact').scrollIntoView({behavior:'smooth',block:'start'}));
+
+  // Download Resume PDF
+  function downloadResume(){
+    const element = document.getElementById('resumeContent');
+    const opt = {
+      margin:10,
+      filename:'Faith_Eyimegwu_Resume.pdf',
+      image:{type:'jpeg',quality:0.98},
+      html2canvas:{scale:2,useCORS:true},
+      jsPDF:{unit:'pt',format:'a4',orientation:'portrait'}
+    };
+    html2pdf().set(opt).from(element).save();
+  }
+  document.getElementById('downloadResumeBtn').addEventListener('click', downloadResume);
+  document.getElementById('downloadResumeBtn2').addEventListener('click', downloadResume);
+
+  // Smooth nav link clicks
+  document.querySelectorAll('.nav-link').forEach(a=>{
+    a.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+</script>
+</body>
+</html>
